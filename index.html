@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M2_001_Droit social et veille sociale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Bleu nuit */
+            color: #F3EFEA; /* Crème */
+        }
+        .infographic-card {
+            background-color: #1E293B; /* Bleu foncé */
+            border: 1px solid #334155;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: #334155;
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .rule-box {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: #3b82f6; }
+        .text-blue { color: #3b82f6; }
+        .border-orange { border-color: #f97316; }
+        .text-orange { color: #f97316; }
+         .border-yellow { border-color: #eab308; }
+        .text-yellow { color: #eab308; }
+        .formula {
+            font-family: monospace;
+            background-color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: #E2E8F0;
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: #1E293B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .feedback-correct { color: #22c55e; }
+        .feedback-incorrect { color: #ef4444; }
+        .action-button {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #60a5fa;
+        }
+        .hierarchy-item {
+            background-color: #334155;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Droit Social et Veille Sociale</h1>
+            <p class="text-lg text-slate-400 mt-2">Les clés pour comprendre et anticiper</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: Notion de Droit Social -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">📘</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Notions Clés du Droit Social</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #3b82f6;" onclick="showPanel(event, 'notion-def')">Définitions</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'notion-quiz')">Testez-vous</button>
+                    </div>
+
+                    <div id="notion-def" class="tab-panel active">
+                        <p class="text-slate-300">Le droit social est un vaste domaine qui régit les relations humaines au travail et la protection des individus.</p>
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Droit du travail</h3>
+                            <p class="text-slate-300">Il encadre les relations entre un employeur et ses salariés, de la signature du contrat de travail à sa rupture (salaire, congés, discipline, etc.).</p>
+                        </div>
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Droit de la sécurité sociale</h3>
+                            <p class="text-slate-300">Il organise la protection contre les risques de la vie : maladie, maternité, vieillesse, accidents du travail...</p>
+                        </div>
+                    </div>
+
+                    <div id="notion-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Un litige sur le paiement des heures supplémentaires relève...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-notion" value="a"> Du droit du travail</label>
+                                <label><input type="radio" name="q1-notion" value="b"> Du droit de la sécurité sociale</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Le calcul des indemnités journalières en cas d'arrêt maladie est géré par...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-notion" value="a"> Le droit du travail</label>
+                                <label><input type="radio" name="q2-notion" value="b"> Le droit de la sécurité sociale</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-notion', 'answer': 'a'},{'name': 'q2-notion', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Sources du Droit -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">📜</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Les Sources du Droit et leur Hiérarchie</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #f97316;" onclick="showPanel(event, 'sources-def')">Concepts</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'sources-cas')">Cas Pratique</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'sources-quiz')">Testez-vous</button>
+                    </div>
+                    
+                    <div id="sources-def" class="tab-panel active">
+                        <p class="text-slate-300">Les règles du droit social proviennent de multiples sources, organisées selon une hiérarchie stricte : une norme inférieure doit respecter la norme supérieure.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">Sources Étatiques</h3>
+                                <ul class="list-disc list-inside text-slate-300">
+                                    <li>Constitution</li>
+                                    <li>Lois & Ordonnances</li>
+                                    <li>Règlements (décrets)</li>
+                                    <li>Jurisprudence</li>
+                                </ul>
+                            </div>
+                            <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">Sources Professionnelles</h3>
+                                <ul class="list-disc list-inside text-slate-300">
+                                    <li>Conventions & Accords collectifs</li>
+                                    <li>Usages professionnels</li>
+                                    <li>Contrat de travail</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="sources-cas" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">La Pyramide des Normes</h3>
+                        <p class="text-slate-400 text-sm">Une règle ne peut pas contredire une règle située au-dessus, sauf si elle est plus favorable au salarié (principe de faveur).</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="hierarchy-item bg-orange-800">Constitution / Traités Internationaux</div>
+                            <div class="hierarchy-item bg-orange-700">Lois</div>
+                            <div class="hierarchy-item bg-orange-600">Règlements (Décrets)</div>
+                            <div class="hierarchy-item bg-orange-500">Conventions / Accords Collectifs</div>
+                            <div class="hierarchy-item bg-orange-400">Contrat de travail</div>
+                        </div>
+                    </div>
+                    <div id="sources-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Une clause de votre contrat de travail peut-elle prévoir un salaire inférieur au SMIC (fixé par la loi) ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-sources" value="a"> Oui, si je suis d'accord</label>
+                                <label><input type="radio" name="q1-sources" value="b"> Non, jamais</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Laquelle de ces sources est la plus élevée dans la hiérarchie ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-sources" value="a"> La convention collective</label>
+                                <label><input type="radio" name="q2-sources" value="b"> La Loi</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-sources', 'answer': 'b'},{'name': 'q2-sources', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Veille Sociale -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">📡</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">La Veille Sociale : Anticiper pour Agir</h2>
+                    </div>
+                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #eab308;" onclick="showPanel(event, 'veille-def')">Objectifs</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'veille-cas')">Cas Pratique</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'veille-quiz')">Testez-vous</button>
+                    </div>
+                    <div id="veille-def" class="tab-panel active">
+                         <p class="text-slate-300">La veille sociale est une démarche proactive essentielle pour toute entreprise. Elle consiste à se tenir informé en continu des évolutions du droit social pour garantir la conformité et anticiper les changements.</p>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Pourquoi est-ce crucial ?</h3>
+                            <ul class="list-disc list-inside text-slate-300">
+                                <li><strong>Éviter les risques juridiques :</strong> Rester en conformité avec la loi, les conventions, etc.</li>
+                                <li><strong>Anticiper les impacts :</strong> Préparer l'entreprise aux nouvelles réglementations.</li>
+                                <li><strong>Optimiser la gestion RH :</strong> Appliquer les bonnes pratiques et les nouvelles dispositions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="veille-cas" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Démarche de Veille : Le Scénario</h3>
+                        <p class="text-slate-400 text-sm">Votre directeur vous demande : "Le seuil pour mettre en place un règlement intérieur a-t-il changé récemment ?"</p>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Quelles sources fiables consulter en priorité ?</h3>
+                             <div class="quiz-options">
+                                <label><input type="checkbox" id="veille-src-1"> Un forum de discussion sur internet</label>
+                                <label><input type="checkbox" id="veille-src-2"> Le site officiel legifrance.gouv.fr</label>
+                                <label><input type="checkbox" id="veille-src-3"> Un vieil article de blog de 2015</label>
+                                <label><input type="checkbox" id="veille-src-4"> Le site service-public.fr</label>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="checkVeilleSources()">Vérifier les sources</button>
+                                <p id="veille-feedback" class="quiz-feedback mt-2"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="veille-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. La veille sociale est une démarche principalement...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-veille" value="a"> Réactive (on agit après un problème)</label>
+                                <label><input type="radio" name="q1-veille" value="b"> Proactive (on anticipe les évolutions)</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Quelle est l'étape cruciale après avoir collecté une information ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-veille" value="a"> La diffuser immédiatement à tout le monde</label>
+                                <label><input type="radio" name="q2-veille" value="b"> Vérifier sa fiabilité, sa source et sa date</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="checkQuiz(this, [{'name': 'q1-veille', 'answer': 'b'},{'name': 'q2-veille', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = '#334155';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'notion': '#3b82f6', 'sources': '#f97316', 'veille': '#eab308'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkVeilleSources() {
+            const src1 = document.getElementById('veille-src-1').checked;
+            const src2 = document.getElementById('veille-src-2').checked;
+            const src3 = document.getElementById('veille-src-3').checked;
+            const src4 = document.getElementById('veille-src-4').checked;
+            const feedback = document.getElementById('veille-feedback');
+
+            if(src2 && src4 && !src1 && !src3) {
+                 feedback.textContent = 'Excellent ! Ce sont les sources officielles à privilégier. ✅';
+                 feedback.className = 'quiz-feedback feedback-correct';
+            } else {
+                 feedback.textContent = 'Attention, il faut toujours privilégier les sources officielles et récentes. ❌';
+                 feedback.className = 'quiz-feedback feedback-incorrect';
+            }
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Essayez encore !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
